@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรซูเม่ (Resume / CV) - เทมเพลตออนไลน์</title>
+    
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่ทันสมัยและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #1e293b;      /* สีกรมท่าเข้มสำหรับ Sidebar */
+            --accent-color: #2563eb;       /* สีน้ำเงินสดใสสำหรับจุดเน้น */
+            --accent-light: #eff6ff;       /* สีพื้นหลังอ่อนๆ */
+            --text-dark: #334155;          /* สีตัวอักษรหลัก */
+            --text-muted: #64748b;         /* สีตัวอักษรรอง */
+            --bg-body: #f1f5f9;            /* สีพื้นหลังหน้าเว็บ */
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* แถบเครื่องมือด้านบน (Toolbar) */
+        .action-toolbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* โครงสร้างกระดาษ A4 */
+        .resume-paper {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 30px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* ส่วน Sidebar ด้านซ้าย */
+        .sidebar-section {
+            background-color: var(--primary-color);
+            color: #f8fafc;
+            padding: 2.5rem 1.75rem;
+        }
+
+        /* กรอบรูปโปรไฟล์และการอัปโหลด */
+        .profile-img-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: #334155;
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: #fff;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .profile-img-wrapper:hover .profile-overlay {
+            opacity: 1;
+        }
+
+        .profile-img-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* หัวข้อใน Sidebar */
+        .sidebar-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #93c5fd;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 0.5rem;
+            margin-top: 1.75rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 0.85rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+
+        .contact-item i {
+            color: #60a5fa;
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        /* Progress Bars สำหรับทักษะ */
+        .skill-item {
+            margin-bottom: 0.9rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .progress {
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            background-color: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* ส่วนเนื้อหาหลักด้านขวา */
+        .main-section {
+            padding: 2.5rem 2.25rem;
+        }
+
+        .header-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+
+        .header-role {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 1.75rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .section-heading i {
+            color: var(--accent-color);
+        }
+
+        /* Timeline สำหรับประสบการณ์ทำงานและการศึกษา */
+        .timeline-item {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .timeline-date {
+            background-color: var(--accent-light);
+            color: var(--accent-color);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-bottom: 0;
+        }
+
+        /* Project Cards */
+        .project-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .badge-skill {
+            background-color: var(--accent-light);
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        /* สไตล์เมื่อเปิดโหมดแก้ไข (Edit Mode) */
+        body.edit-mode [contenteditable="true"] {
+            outline: 2px dashed #3b82f6;
+            background-color: rgba(59, 130, 246, 0.08);
+            border-radius: 4px;
+            padding: 2px 4px;
+            transition: all 0.2s;
+        }
+
+        body.edit-mode .sidebar-section [contenteditable="true"] {
+            background-color: rgba(255, 255, 255, 0.15);
+            outline-color: #93c5fd;
+        }
+
+        /* กล่องแจ้งเตือน (Custom Toast Notification) */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1055;
+        }
+
+        /* การตั้งค่าสำหรับการพิมพ์ (Print / Save as PDF) */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .action-toolbar, .no-print, .profile-overlay, .toast-container {
+                display: none !important;
+            }
+            .resume-paper {
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                min-height: auto !important;
+            }
+            .sidebar-section {
+                background-color: var(--primary-color) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .progress-bar, .timeline-date, .badge-skill, .project-card {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* บังคับให้คอลัมน์เรียงซ้าย-ขวาเสมอเวลาพิมพ์ */
+            .row.g-0 {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+            }
+            .col-md-4 {
+                width: 34% !important;
+                flex: 0 0 34% !important;
+            }
+            .col-md-8 {
+                width: 66% !important;
+                flex: 0 0 66% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเครื่องมือควบคุมด้านบน (ไม่แสดงตอนสั่งพิมพ์) -->
+    <nav class="action-toolbar no-print">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-person-fill text-primary fs-4"></i>
+                <span class="fw-semibold text-dark">ระบบสร้างเรซูเม่ออนไลน์</span>
+                <span id="editStatusBadge" class="badge bg-secondary ms-2">โหมดดูตัวอย่าง</span>
+            </div>
+            
+            <div class="d-flex flex-wrap gap-2">
+                <!-- ปุ่มอัปโหลดรูป -->
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="triggerImageUpload()">
+                    <i class="bi bi-camera me-1"></i> เปลี่ยนรูปโปรไฟล์
+                </button>
+                
+                <!-- ปุ่มเปิด/ปิดโหมดแก้ไข -->
+                <button type="button" id="toggleEditBtn" class="btn btn-warning btn-sm rounded-pill px-3 fw-medium" onclick="toggleEditMode()">
+                    <i class="bi bi-pencil-square me-1"></i> แก้ไขข้อมูล
+                </button>
+
+                <!-- ปุ่มรีเซ็ตข้อมูล -->
+                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="resetData()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> คืนค่าเริ่มต้น
+                </button>
+
+                <!-- ปุ่มพิมพ์ / บันทึก PDF -->
+                <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" onclick="printResume()">
+                    <i class="bi bi-printer-fill me-1"></i> พิมพ์ / บันทึก PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Input ลับสำหรับเลือกไฟล์รูปภาพ -->
+    <input type="file" id="imageInput" accept="image/*" class="d-none" onchange="handleImageUpload(event)">
+
+    <!-- พื้นที่เอกสารเรซูเม่ขนาด A4 -->
+    <main class="container px-2 px-md-0">
+        <div class="resume-paper" id="resumeContent">
+            <div class="row g-0 min-vh-100">
+                
+                <!-- ==================== คอลัมน์ซ้าย (SIDEBAR) ==================== -->
+                <div class="col-md-4 sidebar-section">
+                    
+                    <!-- 1. รูปภาพโปรไฟล์ -->
+                    <div class="profile-img-wrapper" onclick="triggerImageUpload()" title="คลิกเพื่อเปลี่ยนรูปโปรไฟล์">
+                        <img id="profileImage" 
+                             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+                             alt="รูปโปรไฟล์"
+                             onerror="this.src='https://placehold.co/400x400/334155/ffffff?text=Profile'">
+                        <div class="profile-overlay">
+                            <i class="bi bi-camera-fill fs-3 mb-1"></i>
+                            <span>คลิกเปลี่ยนรูป</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. ข้อมูลการติดต่อ (Contact) -->
+                    <div class="sidebar-title">
+                        <i class="bi bi-person-lines-fill"></i> ข้อมูลการติดต่อ
+                    </div>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <span class="editable" data-key="phone">083-702-0091</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <span class="editable" data-key="email">teate4525@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span class="editable" data-key="address">อ.เมืองนครราชสีมา / อ.เมือง จ.นครราชสีมา</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-shop"></i>
+                            <span class="editable" data-key="brand">รับทำเว็บ & ลงโปรแกรม โคราช By Hongtea</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. ความสามารถและทักษะ (Technical Skills - Progress Bars) -->
+                    <div class="sidebar-title">
+                        <i class="bi bi-code-slash"></i> ทักษะทางวิชาชีพ
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="editable" data-key="skill1_name">PHP / SQL / Database & ER</span>
+                                <span class="editable" data-key="skill1_pct">95%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="editable" data-key="skill2_name">HTML5 / CSS3 / JS / Bootstrap 5</span>
+                                <span class="editable" data-key="skill2_pct">92%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="editable" data-key="skill3_name">IT Support / PC & Network (Cisco)</span>
+                                <span class="editable" data-key="skill3_pct">90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="editable" data-key="skill4_name">Tools (GitHub / Firebase / Odoo / ESP32)</span>
+                                <span class="editable" data-key="skill4_pct">85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. เครื่องมือและเทคโนโลยีเพิ่มเติม -->
+                    <div class="sidebar-title">
+                        <i class="bi bi-tools"></i> เครื่องมือ & ฮาร์ดแวร์
+                    </div>
+                    <div class="small text-light opacity-90 editable" data-key="tools_summary">
+                        <p class="mb-1"><strong>Dev & UI:</strong> VS Code, AOS, SweetAlert2, Java, Canva</p>
+                        <p class="mb-1"><strong>Cloud & ERP:</strong> GitHub Desktop, InfinityFree, Google Cloud (Firebase), Odoo</p>
+                        <p class="mb-0"><strong>System & IoT:</strong> Cisco Packet Tracer, Windows/Software Setup, ESP32 Microcontroller</p>
+                    </div>
+
+                </div>
+
+                <!-- ==================== คอลัมน์ขวา (MAIN CONTENT) ==================== -->
+                <div class="col-md-8 main-section">
+                    
+                    <!-- 2. ชื่อ-นามสกุล และตำแหน่งงาน -->
+                    <header>
+                        <h1 class="header-name editable" data-key="fullname">นาย สิรพัธน์ อัคระธรรมเที่ยง <span class="fs-5 fw-normal text-secondary">(การ์ตูน / TOON)</span></h1>
+                        <div class="header-role editable" data-key="jobtitle">Full-Stack Web Developer / IT Support & System Analyst</div>
+                    </header>
+
+                    <!-- 3. เกี่ยวกับฉัน (About Me) -->
+                    <section>
+                        <h2 class="section-heading">
+                            <i class="bi bi-person-badge"></i> เกี่ยวกับฉัน (About Me)
+                        </h2>
+                        <p class="text-secondary small mb-0 editable" data-key="aboutme">
+                            นักศึกษาชั้นปีที่ 3 (เทียบโอน) สาขาระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล คณะบริหารธุรกิจ มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน นครราชสีมา มีประสบการณ์ในการพัฒนาเว็บไซต์และระบบฐานข้อมูลมากกว่า 4 ปี เชี่ยวชาญการวิเคราะห์ออกแบบระบบ การจัดทำเอกสาร TOR รวมถึงงานด้าน IT Support ซ่อมประกอบคอมพิวเตอร์ และออกแบบระบบเครือข่าย พร้อมนำเทคโนโลยีมาประยุกต์ใช้เพื่อแก้ปัญหาและสร้างนวัตกรรมที่ใช้งานได้จริง
+                        </p>
+                    </section>
+
+                    <!-- 4. ประสบการณ์การทำงาน (Work Experience) -->
+                    <section>
+                        <h2 class="section-heading">
+                            <i class="bi bi-briefcase-fill"></i> ประสบการณ์การทำงานและผลงานเด่น
+                        </h2>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-title editable" data-key="exp1_title">ผู้ก่อตั้งและผู้ให้บริการอิสระ "รับทำเว็บ & ลงโปรแกรม โคราช By TOON"</div>
+                            <div class="timeline-subtitle">
+                                <span class="editable" data-key="exp1_company">Freelance Web Developer & IT Support (นครราชสีมา)</span>
+                                <span class="timeline-date editable" data-key="exp1_date">4+ ปี - ปัจจุบัน</span>
+                            </div>
+                            <ul class="timeline-desc ps-3 small text-secondary">
+                                <li class="editable" data-key="exp1_desc1">รับพัฒนาเว็บไซต์ครบวงจรและโปรเจกต์นักศึกษาด้วย PHP, SQL, HTML5, CSS3, JavaScript และ Bootstrap 5</li>
+                                <li class="editable" data-key="exp1_desc2">ให้บริการลงระบบปฏิบัติการ Windows, Microsoft Office, โปรแกรมกราฟิก/ตัดต่อ รวมถึงบริการซ่อมประกอบและอัปเกรดคอมพิวเตอร์ PC ครอบคลุมพื้นที่ อ.เมืองนครราชสีมา อ.สูงเนิน และ อ.สีคิ้ว</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-title editable" data-key="exp2_title">นักพัฒนาเว็บไซต์เทศบาลและระบบแจ้งเรื่องร้องเรียน (SNIR)</div>
+                            <div class="timeline-subtitle">
+                                <span class="editable" data-key="exp2_company">เทศบาลตำบลในเมือง (Sung Noen Information & Reporting)</span>
+                                <span class="timeline-date editable" data-key="exp2_date">Full-Stack Project</span>
+                            </div>
+                            <ul class="timeline-desc ps-3 small text-secondary">
+                                <li class="editable" data-key="exp2_desc1">พัฒนาเว็บไซต์หลักของเทศบาลแบบ Full-Stack พร้อมระบบจัดการเนื้อหาที่ใช้งานง่าย (Easy CMS) และการจัดการสิทธิ์ผู้ใช้งาน (Role Management)</li>
+                                <li class="editable" data-key="exp2_desc2">พัฒนาระบบแจ้งเรื่องร้องเรียนออนไลน์ เชื่อมต่อการแจ้งเตือนผ่าน LINE OA และรองรับการจัดทำรายงานประเมิน ITA / LPA</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-title editable" data-key="exp3_title">ผู้ออกแบบฐานข้อมูลและจัดทำเอกสาร TOR ระบบภาครัฐ</div>
+                            <div class="timeline-subtitle">
+                                <span class="editable" data-key="exp3_company">กองการศึกษา เทศบาลตำบลสูงเนิน และ รพ.สต.ในเมือง</span>
+                                <span class="timeline-date editable" data-key="exp3_date">System Analysis & DB</span>
+                            </div>
+                            <ul class="timeline-desc ps-3 small text-secondary">
+                                <li class="editable" data-key="exp3_desc1">ออกแบบโครงสร้างฐานข้อมูล (ER Diagram) และเอกสารข้อกำหนดขอบเขตงาน (TOR) สำหรับระบบฐานข้อมูลศูนย์พัฒนาเด็กเล็ก สังกัดกองการศึกษา เทศบาลตำบลสูงเนิน</li>
+                                <li class="editable" data-key="exp3_desc2">วิเคราะห์และออกแบบระบบจองคิวเข้ารับบริการออนไลน์สำหรับโรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.สูงเนิน)</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 5. การศึกษา (Education) -->
+                    <section>
+                        <h2 class="section-heading">
+                            <i class="bi bi-mortarboard-fill"></i> ประวัติการศึกษา
+                        </h2>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-title editable" data-key="edu1_degree">ปริญญาตรี สาขาระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล</div>
+                            <div class="timeline-subtitle">
+                                <span class="editable" data-key="edu1_school">คณะบริหารธุรกิจ มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน นครราชสีมา</span>
+                                <span class="timeline-date editable" data-key="edu1_date">กำลังศึกษา (ชั้นปีที่ 3 เทียบโอน)</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-title editable" data-key="edu2_degree">ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) สาขาเทคโนโลยีธุรกิจดิจิทัล</div>
+                            <div class="timeline-subtitle">
+                                <span class="editable" data-key="edu2_school">วิทยาลัยเทคโนโลยีชนะพลขันธ์ นครราชสีมา</span>
+                                <span class="timeline-date editable" data-key="edu2_date">ปีการศึกษา 2567</span>
+                            </div>
+                            <p class="timeline-desc small text-secondary editable" data-key="edu2_gpa">
+                                เกรดเฉลี่ยสะสม (GPA): 3.90
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- 7. สรุปชุดทักษะทางเทคนิค (Technical Stack Badges) -->
+                    <section>
+                        <h2 class="section-heading">
+                            <i class="bi bi-cpu-fill"></i> เทคโนโลยีและความเชี่ยวชาญ (Tech Stack)
+                        </h2>
+                        
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="project-card h-100 mb-0">
+                                    <div class="fw-semibold text-dark small mb-2">
+                                        <i class="bi bi-window-sidebar text-primary me-1"></i> Web Development & Database
+                                    </div>
+                                    <div class="editable" data-key="stack_web">
+                                        <span class="badge-skill">PHP</span>
+                                        <span class="badge-skill">SQL</span>
+                                        <span class="badge-skill">HTML5</span>
+                                        <span class="badge-skill">CSS3</span>
+                                        <span class="badge-skill">JavaScript</span>
+                                        <span class="badge-skill">Bootstrap 5</span>
+                                        <span class="badge-skill">AOS</span>
+                                        <span class="badge-skill">SweetAlert2</span>
+                                        <span class="badge-skill">Java</span>
+                                        <span class="badge-skill">LINE OA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="project-card h-100 mb-0">
+                                    <div class="fw-semibold text-dark small mb-2">
+                                        <i class="bi bi-hdd-network text-primary me-1"></i> Tools, Network & Hardware
+                                    </div>
+                                    <div class="editable" data-key="stack_tools">
+                                        <span class="badge-skill">ER Diagram</span>
+                                        <span class="badge-skill">Cisco Packet Tracer</span>
+                                        <span class="badge-skill">GitHub / Desktop</span>
+                                        <span class="badge-skill">Firebase</span>
+                                        <span class="badge-skill">Odoo</span>
+                                        <span class="badge-skill">InfinityFree</span>
+                                        <span class="badge-skill">ESP32</span>
+                                        <span class="badge-skill">PC Repair & OS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- กล่องแสดงข้อความแจ้งเตือน (Toast Notification) -->
+    <div class="toast-container">
+        <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    แจ้งเตือนระบบ
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript สำหรับจัดการฟังก์ชันทั้งหมด -->
+    <script>
+        let isEditMode = false;
+        const STORAGE_KEY = 'thai_resume_data_v1';
+        const IMAGE_STORAGE_KEY = 'thai_resume_profile_img_v1';
+
+        // ฟังก์ชันแสดงข้อความแจ้งเตือนมุมขวาล่าง (แทนการใช้ alert)
+        function showNotification(message) {
+            const toastEl = document.getElementById('liveToast');
+            const toastBody = document.getElementById('toastMessage');
+            toastBody.textContent = message;
+            const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+            toast.show();
+        }
+
+        // 1. ฟังก์ชันเปิดหน้าต่างเลือกไฟล์รูปภาพ
+        function triggerImageUpload() {
+            document.getElementById('imageInput').click();
+        }
+
+        // 2. ฟังก์ชันจัดการเมื่อผู้ใช้อัปโหลดรูปภาพใหม่
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // ตรวจสอบว่าเป็นไฟล์รูปภาพหรือไม่
+            if (!file.type.startsWith('image/')) {
+                showNotification('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WEBP)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgDataUrl = e.target.result;
+                document.getElementById('profileImage').src = imgDataUrl;
+                
+                // บันทึกรูปลง LocalStorage
+                try {
+                    localStorage.setItem(IMAGE_STORAGE_KEY, imgDataUrl);
+                    showNotification('อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว!');
+                } catch (err) {
+                    showNotification('เปลี่ยนรูปสำเร็จ (รูปขนาดใหญ่เกินกว่าจะบันทึกถาวรในเบราว์เซอร์)');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 3. ฟังก์ชันเปิด/ปิด โหมดแก้ไขข้อมูลบนหน้าเว็บ (Edit Mode)
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const btn = document.getElementById('toggleEditBtn');
+            const badge = document.getElementById('editStatusBadge');
+            const editableElements = document.querySelectorAll('.editable');
+
+            if (isEditMode) {
+                // เปิดโหมดแก้ไข
+                body.classList.add('edit-mode');
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                
+                btn.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> บันทึกการแก้ไข';
+                btn.classList.replace('btn-warning', 'btn-success');
+                
+                badge.textContent = 'กำลังแก้ไขข้อมูล...';
+                badge.classList.replace('bg-secondary', 'bg-warning');
+                badge.classList.add('text-dark');
+                
+                showNotification('เปิดโหมดแก้ไขแล้ว! คลิกที่ข้อความใดก็ได้เพื่อแก้ไข');
+            } else {
+                // ปิดโหมดแก้ไขและบันทึกข้อมูล
+                body.classList.remove('edit-mode');
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+
+                btn.innerHTML = '<i class="bi bi-pencil-square me-1"></i> แก้ไขข้อมูล';
+                btn.classList.replace('btn-success', 'btn-warning');
+
+                badge.textContent = 'โหมดดูตัวอย่าง';
+                badge.classList.replace('bg-warning', 'bg-secondary');
+                badge.classList.remove('text-dark');
+
+                saveResumeData();
+                showNotification('บันทึกข้อมูลเรซูเม่เรียบร้อยแล้ว!');
+            }
+        }
+
+        // 4. ฟังก์ชันบันทึกข้อมูลข้อความลง LocalStorage
+        function saveResumeData() {
+            const data = {};
+            document.querySelectorAll('.editable').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (key) {
+                    data[key] = el.innerHTML;
+                }
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            updateProgressBars();
+        }
+
+        // 5. ฟังก์ชันอัปเดตความยาวของ Progress Bar อัตโนมัติตามตัวเลขเปอร์เซ็นต์ที่แก้
+        function updateProgressBars() {
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach(item => {
+                const pctText = item.querySelector('.skill-info span:last-child').textContent;
+                const pctValue = parseInt(pctText.replace('%', '').trim());
+                const bar = item.querySelector('.progress-bar');
+                if (!isNaN(pctValue) && pctValue >= 0 && pctValue <= 100 && bar) {
+                    bar.style.width = pctValue + '%';
+                }
+            });
+        }
+
+        // 6. ฟังก์ชันโหลดข้อมูลที่เคยบันทึกไว้เมื่อเปิดหน้าเว็บ
+        function loadResumeData() {
+            // โหลดข้อความ
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    document.querySelectorAll('.editable').forEach(el => {
+                        const key = el.getAttribute('data-key');
+                        if (key && parsedData[key] !== undefined) {
+                            el.innerHTML = parsedData[key];
+                        }
+                    });
+                    updateProgressBars();
+                } catch (e) {
+                    console.error('Error loading saved text data:', e);
+                }
+            }
+
+            // โหลดรูปภาพ
+            const savedImg = localStorage.getItem(IMAGE_STORAGE_KEY);
+            if (savedImg) {
+                document.getElementById('profileImage').src = savedImg;
+            }
+        }
+
+        // 7. ฟังก์ชันคืนค่าข้อมูลเริ่มต้น (Reset)
+        function resetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(IMAGE_STORAGE_KEY);
+            showNotification('กำลังรีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้น...');
+            setTimeout(() => {
+                location.reload();
+            }, 800);
+        }
+
+        // 8. ฟังก์ชันสั่งพิมพ์หรือบันทึกเป็น PDF
+        function printResume() {
+            // หากยังเปิดโหมดแก้ไขอยู่ ให้ปิดและบันทึกก่อนพิมพ์
+            if (isEditMode) {
+                toggleEditMode();
+            }
+            setTimeout(() => {
+                window.print();
+            }, 200);
+        }
+
+        // เรียกใช้งานการโหลดข้อมูลเมื่อหน้าเว็บโหลดเสร็จสมบูรณ์
+        window.addEventListener('DOMContentLoaded', loadResumeData);
+    </script>
+</body>
+</html>
